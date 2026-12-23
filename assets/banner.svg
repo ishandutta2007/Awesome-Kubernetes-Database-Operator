@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <!-- Gradient backgrounds -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    
+    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="50%" stop-color="#a371f7"/>
+      <stop offset="100%" stop-color="#f78166"/>
+    </linearGradient>
+    
+    <linearGradient id="subtitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b949e"/>
+      <stop offset="100%" stop-color="#6e7681"/>
+    </linearGradient>
+    
+    <!-- Animated flowing lines -->
+    <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#a371f7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f78166" stop-opacity="0.3"/>
+    </linearGradient>
+    
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Pulse animation for dots -->
+    <style>
+      @keyframes pulse {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.5); }
+      }
+      @keyframes flow {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 1000; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+    </style>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bgGradient)"/>
+  
+  <!-- Animated grid pattern in background -->
+  <g opacity="0.05">
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#58a6ff" stroke-width="0.5"/>
+    </pattern>
+    <rect width="1200" height="300" fill="url(#grid)">
+      <animate attributeName="x" from="0" to="40" dur="20s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  
+  <!-- Floating geometric shapes - background layer -->
+  <g filter="url(#glow)">
+    <!-- Hexagon 1 -->
+    <polygon points="100,50 150,25 200,50 200,100 150,125 100,100" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0.4">
+      <animateTransform attributeName="transform" type="rotate" from="0 150 75" to="360 150 75" dur="60s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="8s" repeatCount="indefinite"/>
+    </polygon>
+    
+    <!-- Hexagon 2 -->
+    <polygon points="900,180 950,155 1000,180 1000,230 950,255 900,230" fill="none" stroke="#a371f7" stroke-width="1.5" opacity="0.4">
+      <animateTransform attributeName="transform" type="rotate" from="360 950 205" to="0 950 205" dur="45s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="6s" repeatCount="indefinite"/>
+    </polygon>
+    
+    <!-- Circle 1 -->
+    <circle cx="300" cy="220" r="30" fill="none" stroke="#f78166" stroke-width="1" opacity="0.3">
+      <animate attributeName="r" values="20;40;20" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Circle 2 -->
+    <circle cx="750" cy="60" r="20" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.3">
+      <animate attributeName="r" values="15;35;15" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Circle 3 -->
+    <circle cx="1100" cy="130" r="25" fill="none" stroke="#a371f7" stroke-width="1" opacity="0.3">
+      <animate attributeName="r" values="18;38;18" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Animated flowing paths - mid layer -->
+  <g stroke="url(#flowGradient)" stroke-width="1.5" fill="none" stroke-dasharray="10,10" opacity="0.4">
+    <path d="M 0,100 Q 300,50 600,100 T 1200,100">
+      <animate attributeName="stroke-dashoffset" from="0" to="1000" dur="10s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 0,200 Q 400,150 800,200 T 1200,200">
+      <animate attributeName="stroke-dashoffset" from="500" to="1500" dur="12s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 0,50 Q 200,150 400,50 T 800,50 T 1200,50">
+      <animate attributeName="stroke-dashoffset" from="200" to="1200" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- Animated particles - mid layer -->
+  <g>
+    <circle cx="150" cy="150" r="3" fill="#58a6ff" opacity="0.6">
+      <animateMotion path="M 0,0 Q 100,-50 200,0 Q 300,50 400,0" dur="15s" repeatCount="indefinite" rotate="auto"/>
+    </circle>
+    <circle cx="500" cy="80" r="2" fill="#a371f7" opacity="0.6">
+      <animateMotion path="M 0,0 Q -50,50 -100,0 Q -150,-50 -200,0" dur="12s" repeatCount="indefinite" rotate="auto"/>
+    </circle>
+    <circle cx="850" cy="200" r="3" fill="#f78166" opacity="0.6">
+      <animateMotion path="M 0,0 Q 80,-30 160,0 Q 240,30 320,0" dur="18s" repeatCount="indefinite" rotate="auto"/>
+    </circle>
+    <circle cx="200" cy="250" r="2" fill="#58a6ff" opacity="0.5">
+      <animateMotion path="M 0,0 Q -60,40 -120,0 Q -180,-40 -240,0" dur="14s" repeatCount="indefinite" rotate="auto"/>
+    </circle>
+    <circle cx="1000" cy="40" r="2" fill="#a371f7" opacity="0.5">
+      <animateMotion path="M 0,0 Q 70,20 140,0 Q 210,-20 280,0" dur="16s" repeatCount="indefinite" rotate="auto"/>
+    </circle>
+  </g>
+  
+  <!-- Pulsing connection dots - representing distributed databases -->
+  <g>
+    <circle cx="180" cy="120" r="4" fill="#58a6ff" opacity="0.8">
+      <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="220" cy="100" r="4" fill="#a371f7" opacity="0.8">
+      <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+    <circle cx="260" cy="130" r="4" fill="#f78166" opacity="0.8">
+      <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+    </circle>
+    <circle cx="920" cy="100" r="4" fill="#58a6ff" opacity="0.8">
+      <animate attributeName="r" values="3;6;3" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="960" cy="130" r="4" fill="#a371f7" opacity="0.8">
+      <animate attributeName="r" values="3;6;3" dur="2.5s" repeatCount="indefinite" begin="0.4s"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite" begin="0.4s"/>
+    </circle>
+    <circle cx="1000" cy="100" r="4" fill="#f78166" opacity="0.8">
+      <animate attributeName="r" values="3;6;3" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
+    </circle>
+  </g>
+  
+  <!-- Connecting lines between pulsing dots -->
+  <g stroke="#58a6ff" stroke-width="1" stroke-dasharray="5,5" opacity="0.3">
+    <line x1="180" y1="120" x2="220" y2="100">
+      <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="220" y1="100" x2="260" y2="130">
+      <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+    </line>
+    <line x1="920" y1="100" x2="960" y2="130">
+      <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="960" y1="130" x2="1000" y2="100">
+      <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2.5s" repeatCount="indefinite" begin="0.4s"/>
+    </line>
+  </g>
+  
+  <!-- Foreground: Title and Subtitle (always on top) -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <!-- Title with gradient -->
+    <text x="600" y="135" text-anchor="middle" font-size="48" font-weight="800" fill="url(#titleGradient)" filter="url(#glow)">
+      Awesome Kubernetes Database Operators
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="600" y="185" text-anchor="middle" font-size="20" font-weight="400" fill="url(#subtitleGradient)">
+      Curated SaaS &amp; Open-Source Operators for PostgreSQL, MySQL, MongoDB, Kafka, Redis, CockroachDB &amp; More
+    </text>
+    
+    <!-- Badge row -->
+    <g transform="translate(600, 230)">
+      <!-- CNCF Badge -->
+      <rect x="-280" y="-8" width="100" height="22" rx="11" fill="#58a6ff" opacity="0.2"/>
+      <text x="-230" y="6" text-anchor="middle" font-size="12" font-weight="600" fill="#58a6ff">CNCF</text>
+      
+      <!-- Kubernetes Badge -->
+      <rect x="-160" y="-8" width="120" height="22" rx="11" fill="#326ce5" opacity="0.2"/>
+      <text x="-100" y="6" text-anchor="middle" font-size="12" font-weight="600" fill="#326ce5">Kubernetes</text>
+      
+      <!-- Database Badge -->
+      <rect x="-20" y="-8" width="110" height="22" rx="11" fill="#a371f7" opacity="0.2"/>
+      <text x="35" y="6" text-anchor="middle" font-size="12" font-weight="600" fill="#a371f7">Databases</text>
+      
+      <!-- Operators Badge -->
+      <rect x="70" y="-8" width="110" height="22" rx="11" fill="#f78166" opacity="0.2"/>
+      <text x="125" y="6" text-anchor="middle" font-size="12" font-weight="600" fill="#f78166">Operators</text>
+      
+      <!-- Open Source Badge -->
+      <rect x="200" y="-8" width="110" height="22" rx="11" fill="#3fb950" opacity="0.2"/>
+      <text x="255" y="6" text-anchor="middle" font-size="12" font-weight="600" fill="#3fb950">Open Source</text>
+    </g>
+  </g>
+  
+  <!-- Shimmer effect across title -->
+  <text x="600" y="135" text-anchor="middle" font-size="48" font-weight="800" fill="none" stroke="white" stroke-width="0.5" opacity="0">
+    Awesome Kubernetes Database Operators
+    <animate attributeName="opacity" values="0;0.3;0" dur="4s" repeatCount="indefinite"/>
+  </text>
+  
+  <!-- Version/Date indicator -->
+  <text x="1150" y="290" text-anchor="end" font-size="11" font-weight="400" fill="#484f58" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    Updated: March 2026
+  </text>
+</svg>
