@@ -1,5 +1,11 @@
 ![Awesome Kubernetes Database Operators Banner](./assets/banner.svg)
 
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow&style=for-the-badge" /></a>
+</p>
+
 # Awesome Kubernetes Database Operators 🚀
 
 ## Sector Overview & Market Dynamics 📊
@@ -32,6 +38,7 @@ Contributions welcome! Open a PR to add/update entries. Keep descriptions factua
 - [Open-Source GitHub Projects](#open-source-github-projects-⭐)
 - [How to Contribute](#how-to-contribute-🤝)
 - [Disclaimer](#disclaimer-⚠️)
+- [Support](#support-☕)
 
 ---
 
@@ -108,6 +115,29 @@ Star the repo if you find it useful! ⭐
 - **KubeDB is commercial**: The 30-day DBaaS launch and 10+ engine support are enterprise-grade capabilities—KubeDB is not free software.
 
 ---
+
+---
+
+## Star History 📈
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Kubernetes-Database-Operator&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Kubernetes-Database-Operator&type=date&legend=top-left)
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Kubernetes-Database-Operator&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Kubernetes-Database-Operator&type=date&legend=top-left)
+
+---
+
+## Support ☕
+
+Thank you for checking out **Awesome Kubernetes Database Operators**! 🙏
+
+If you find this curated list helpful, please consider:
+- ⭐ **Starring** this repository
+- 🍴 **Forking** it for your own use
+- 📢 **Sharing** it with your team and network
+- 🤝 **Contributing** by adding missing operators or updating entries
+
+Your support keeps this project alive and helps platform engineers, DBAs, and SREs make better operator choices.
+
+<a href="https://github.com/sponsors/ishandutta2007"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Sponsor-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white" alt="Sponsor" /></a>
 
 ---
 
